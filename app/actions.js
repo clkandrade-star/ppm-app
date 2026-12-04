@@ -134,7 +134,11 @@ export async function completeStep(formData) {
       const { activity_id } = (await db.query(
         `insert into ppm.operation_activity
            (production_item_id, routing_step_id, employee_id, attempt_no, start_time, end_time, activity_status)
-         values ($1, $2, $3, 1, now(), now(), $4) returning activity_id`,
+                  values ($1, $2, $3, 1, now(), now(), $4)
+         on conflict (production_item_id, routing_step_id, attempt_no) do update
+           set employee_id = excluded.employee_id, end_time = now(), activity_status = excluded.activity_status,
+               start_time = coalesce(ppm.operation_activity.start_time, excluded.start_time)
+         returning activity_id`,
         [item.production_item_id, next.routing_step_id, operatorId, status])).rows[0];
 
       if (next.requires_inspection) {
