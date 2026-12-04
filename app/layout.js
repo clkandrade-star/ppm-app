@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main">Skip to main content</a>
         <header className="site-header">
           <div className="wrap header-inner">
-            <p className="brand">PPM · Final Quality</p>
+                        <Link href="/" className="brand">PPM · Final Quality</Link>
             <nav aria-label="Main">
               <ul>
                 <li><Link href="/">Production orders</Link></li>
